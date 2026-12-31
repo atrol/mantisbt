@@ -202,7 +202,7 @@ function section_begin( $p_section_name ) {
 function capability_row( $p_from_status ) {
 	global $g_file_workflow, $g_global_workflow, $g_project_workflow, $g_can_change_workflow;
 	$t_enum_status = MantisEnum::getAssocArrayIndexedByValues( config_get( 'status_enum_string' ) );
-	echo "\t\t" .'<tr><td>' . string_no_break( MantisEnum::getLabel( lang_get( 'status_enum_string' ), $p_from_status ) ) . '</td>' . "\n";
+	echo "\t\t" .'<tr><td>' . string_no_break( string_attribute( MantisEnum::getLabel( lang_get( 'status_enum_string' ), $p_from_status ) ) ) . '</td>' . "\n";
 	foreach ( $t_enum_status as $t_to_status_id => $t_to_status_label ) {
 		echo show_flag( $p_from_status, $t_to_status_id );
 	}
@@ -369,7 +369,7 @@ function access_row() {
 	# Print the table rows
 	foreach( $t_enum_status as $t_status => $t_status_label ) {
 		echo "\t\t" . '<tr><td>'
-			. string_no_break( MantisEnum::getLabel( lang_get( 'status_enum_string' ), $t_status ) ) . '</td>' . "\n";
+			. string_no_break( string_attribute( MantisEnum::getLabel( lang_get( 'status_enum_string' ), $t_status ) ) ) . '</td>' . "\n";
 
 		if( $t_status == $t_submit_status ) {
 			# 'NEW' status
